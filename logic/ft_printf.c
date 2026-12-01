@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:09:25 by baantoin          #+#    #+#             */
-/*   Updated: 2026/11/24 13:29:49 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:47:45 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,9 @@ int	ft_printf(const char *str, ...)
 	va_list	args;
 	int		len;
 
-	len = 0;
-	va_start(args, str);
 	if (!str)
 		return (-1);
+	va_start(args, str);
 	if (!ft_has_percent(str))
 		len = ft_putstr(str);
 	else

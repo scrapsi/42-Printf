@@ -6,33 +6,49 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:09:22 by baantoin          #+#    #+#             */
-/*   Updated: 2026/11/24 13:37:18 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:04:44 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/ft_printf.h"
+
+static int	ft_check_edge_format(const char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == '%')
+		{
+			if (str[i + 1] == '\0')
+				return (1);
+			i++;
+		}
+		i++;
+	}
+	return (0);
+}
 
 int	ft_parse(va_list args, const char *str)
 {
 	int	i;
 	int	len;
 
+	if (ft_check_edge_format(str))
+		return (-1);
 	i = 0;
 	len = 0;
 	while (str[i])
 	{
-		if (str[i] == '%' && str[i + 1] == '\0')
-			return (-1);
-		if (str[i] == '%' && str[i + 1] && ft_is_valid_conversion(str[i + 1]))
+		if (str[i] == '%' && ft_is_valid_conversion(str[i + 1]))
 		{
 			len += ft_conversion(args, str[i + 1]);
-			i += 2;
-		}
-		else
-		{
-			len += ft_putchar(str[i]);
 			i++;
 		}
+		else
+			len += ft_putchar(str[i]);
+		i++;
 	}
 	return (len);
 }
