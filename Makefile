@@ -6,13 +6,14 @@
 #    By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/24 09:50:06 by baantoin          #+#    #+#              #
-#    Updated: 2026/11/24 14:11:26 by baantoin         ###   ########.fr        #
+#    Updated: 2026/12/02 08:54:51 by baantoin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = libftprintf.a
 
 CC = cc
+
 CFLAGS = -Wall -Wextra -Werror
 
 LOGIC_SRCS = logic/ft_printf.c \
@@ -28,7 +29,9 @@ UTILS_SRCS = utils/ft_is_valid_conversion.c \
              utils/ft_strlen.c
 
 LOGIC_OBJS = $(LOGIC_SRCS:.c=.o)
+
 UTILS_OBJS = $(UTILS_SRCS:.c=.o)
+
 OBJS = $(LOGIC_OBJS) $(UTILS_OBJS)
 
 all: $(NAME)
