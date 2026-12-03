@@ -6,51 +6,47 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:09:22 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/03 10:28:57 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:49:35 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/ft_printf.h"
 
-static int	ft_check_edge_format(const char *str)
+static int	ft_handle_percent(va_list args, const char *str, int *i)
 {
-	int	i;
+	int	tmp;
 
-	i = 0;
-	while (str[i])
+	if (str[*i + 1] == '\0')
+		return (-1);
+	if (ft_valid_conversion(str[*i + 1]))
 	{
-		if (str[i] == '%')
-		{
-			if (str[i + 1] == '\0')
-				return (1);
-			i++;
-		}
-		i++;
+		tmp = ft_conversion(args, str[*i + 1]);
+		(*i)++;
+		return (tmp);
 	}
-	return (0);
+	if (ft_putchar('%') == -1)
+		return (-1);
+	return (1);
 }
 
 int	ft_parse(va_list args, const char *str)
 {
 	int	i;
 	int	len;
+	int	tmp;
 
 	i = 0;
 	len = 0;
 	while (str[i])
 	{
-		if (str[i] == '%' && ft_is_valid_conversion(str[i + 1]))
-		{
-			len += ft_conversion(args, str[i + 1]);
-			i++;
-		}
-		else if (str[i] == '%' && !ft_is_valid_conversion(str[i + 1]))
-			return (0);
+		if (str[i] == '%')
+			tmp = ft_handle_percent(args, str, &i);
 		else
-			len += ft_putchar(str[i]);
+			tmp = ft_putchar(str[i]);
+		if (tmp == -1)
+			return (-1);
+		len += tmp;
 		i++;
 	}
-	if (ft_check_edge_format(str))
-		return (-1);
 	return (len);
 }

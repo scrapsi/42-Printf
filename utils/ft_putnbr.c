@@ -6,38 +6,49 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 09:23:54 by baantoin          #+#    #+#             */
-/*   Updated: 2026/11/24 12:13:30 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:47:58 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/ft_printf.h"
 
-int	ft_putnbr_base_signed(long int n, const char *base)
+int	ft_putnbr_base_signed(long n, const char *base)
 {
-	unsigned long int	ul_n;
-	int					len;
+	unsigned long	abs_n;
+	int				len;
+	int				tmp;
 
 	len = 0;
+	abs_n = (unsigned long)n;
 	if (n < 0)
 	{
-		len += ft_putchar('-');
-		ul_n = -(unsigned long int)n;
+		if (ft_putchar('-') == -1)
+			return (-1);
+		len = 1;
+		abs_n = -abs_n;
 	}
-	else
-		ul_n = n;
-	len += ft_putnbr_base_unsigned(ul_n, base);
-	return (len);
+	tmp = ft_putnbr_base_unsigned(abs_n, base);
+	if (tmp == -1)
+		return (-1);
+	return (len + tmp);
 }
 
-int	ft_putnbr_base_unsigned(unsigned long int n, const char *base)
+int	ft_putnbr_base_unsigned(unsigned long n, const char *base)
 {
-	int					len;
-	unsigned long int	l_base;
+	unsigned long	base_len;
+	int				len;
+	int				tmp;
 
+	base_len = (unsigned long)ft_strlen(base);
 	len = 0;
-	l_base = (unsigned long int)ft_strlen(base);
-	if (n >= l_base)
-		len += ft_putnbr_base_unsigned(n / l_base, base);
-	len += ft_putchar(base[n % l_base]);
-	return (len);
+	if (n >= base_len)
+	{
+		tmp = ft_putnbr_base_unsigned(n / base_len, base);
+		if (tmp == -1)
+			return (-1);
+		len += tmp;
+	}
+	if (ft_putchar(base[n % base_len]) == -1)
+		return (-1);
+	return (len + 1);
 }

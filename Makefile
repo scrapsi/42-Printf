@@ -6,7 +6,7 @@
 #    By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/24 09:50:06 by baantoin          #+#    #+#              #
-#    Updated: 2026/12/02 08:54:51 by baantoin         ###   ########.fr        #
+#    Updated: 2026/12/03 10:50:27 by baantoin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,13 +20,12 @@ LOGIC_SRCS = logic/ft_printf.c \
              logic/ft_parse.c \
              logic/ft_conversion.c
 
-UTILS_SRCS = utils/ft_is_valid_conversion.c \
-             utils/ft_has_percent.c \
-             utils/ft_putchar.c \
+UTILS_SRCS = utils/ft_putchar.c \
              utils/ft_putstr.c \
              utils/ft_putnbr.c \
              utils/ft_putptr.c \
-             utils/ft_strlen.c
+             utils/ft_strlen.c \
+             utils/ft_valid_conversion.c
 
 LOGIC_OBJS = $(LOGIC_SRCS:.c=.o)
 

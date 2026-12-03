@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 11:35:47 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/01 20:42:30 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:49:21 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 int	ft_printf(const char *str, ...);
 int	ft_parse(va_list args, const char *str);
 int	ft_conversion(va_list args, char format);
-int	ft_is_valid_conversion(char format);
+int	ft_valid_conversion(char format);
 int	ft_has_percent(const char *str);
 int	ft_putchar(char c);
 int	ft_putstr(const char *str);

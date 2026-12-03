@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 09:23:51 by baantoin          #+#    #+#             */
-/*   Updated: 2026/11/24 10:29:49 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:40:57 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 int	ft_putchar(char c)
 {
-	write(1, &c, 1);
+	if (write(1, &c, 1) != 1)
+		return (-1);
 	return (1);
 }
